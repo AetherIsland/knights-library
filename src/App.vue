@@ -7,7 +7,9 @@ import AppHeader from '@/components/AppHeader.vue';
 
 const osTheme = useOsTheme();
 
-const theme = computed(() => (osTheme.value === 'dark' ? darkTheme : null));
+const theme = computed(() => (osTheme.value === 'dark'
+    ? darkTheme
+    : null));
 </script>
 
 <template>

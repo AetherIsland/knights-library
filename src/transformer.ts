@@ -5,7 +5,15 @@ import ViewerTooltip from '@/components/ViewerTooltip.vue';
 
 type ComponentKey = typeof componentKeys[number];
 
-const componentKeys = ['ib', 'position_vb', 'blend_vb', 'draw_vb', 'texcoord_vb', 'root_vs', 'first_vs'] as const;
+const componentKeys = [
+    'ib',
+    'position_vb',
+    'blend_vb',
+    'draw_vb',
+    'texcoord_vb',
+    'root_vs',
+    'first_vs',
+] as const;
 const firstColumnKey = 'argument';
 
 export type DiffStatus = 'added' | 'changed' | 'removed';
@@ -74,23 +82,27 @@ function getKeyDescription(key: ComponentKey, path: ModUnitInfo['path']) {
 }
 
 export function modUnitToDataTable(info: ModUnitInfo, map: CommitMap, githubRepoURL: string) {
-    const columns: DataTableColumn[] = [{
-        title: '参数',
-        key: firstColumnKey,
-        width: 150,
-        fixed: 'left',
-        titleAlign: 'center',
-        render: (rowData) => {
-            const key = rowData[firstColumnKey] as ComponentKey;
-            const description = getKeyDescription(key, info.path);
-            if (description) {
-                return h(ViewerTooltip, { content: { label: key, description } });
-            }
-            else {
-                return key;
-            }
+    const columns: DataTableColumn[] = [
+        {
+            title: '参数',
+            key: firstColumnKey,
+            width: 150,
+            fixed: 'left',
+            titleAlign: 'center',
+            render: (rowData) => {
+                const key = rowData[firstColumnKey] as ComponentKey;
+                const description = getKeyDescription(key, info.path);
+                if (description) {
+                    return h(ViewerTooltip, {
+                        content: { label: key, description },
+                    });
+                }
+                else {
+                    return key;
+                }
+            },
         },
-    }];
+    ];
     const components: Record<string, DataTableRowData[]> = {};
     for (const revision of info.revisions) {
         columns.push({

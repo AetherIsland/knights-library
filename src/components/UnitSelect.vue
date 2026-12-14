@@ -19,11 +19,13 @@ const options = computedAsync(() => Promise.all<SelectGroupOption>(collectionNam
     })),
 }))).catch<SelectOption[]>((reason) => {
     console.error(reason);
-    return [{
-        disabled: true,
-        label: '数据加载失败',
-        value: '_error',
-    }];
+    return [
+        {
+            disabled: true,
+            label: '数据加载失败',
+            value: '_error',
+        },
+    ];
 }));
 
 function onUpdate(value: string) {

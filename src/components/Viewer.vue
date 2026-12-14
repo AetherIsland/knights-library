@@ -31,7 +31,9 @@ function annotateColumns(columns: DataTableColumn[]) {
         column.cellProps = (row) => {
             const diff = row[diffKey] as Record<string, DiffStatus> | undefined;
             const status = diff?.[hash];
-            return status ? { class: diffClasses[status] } : {};
+            return status
+                ? { class: diffClasses[status] }
+                : {};
         };
     }
 }
